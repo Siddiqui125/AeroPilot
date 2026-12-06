@@ -9,7 +9,7 @@
 
 This document translates the approved project proposal into requirements that can be designed, implemented, and verified. It is a working draft. Requirements are not approved until reviewed by the project owner.
 
-AeroPilot's first release uses Gymnasium LunarLander as its baseline environment and provides an engineering dashboard for simulation, agent observation, and evaluation.
+AeroPilot's goal is to simulate autonomous rocket/lander descent and safe landing across configurable planetary bodies, including Earth and other planets or moons. Python is the primary implementation language. Gymnasium is the reinforcement-learning environment interface and a reference for environment design; its LunarLander example may be used as a learning benchmark, but it is not the project's complete multi-planet physics model. AeroPilot will develop a configurable physics environment that models the selected body's relevant conditions and the vehicle's landing dynamics.
 
 ## 2. Stakeholders and user roles
 
@@ -25,14 +25,14 @@ The first release does not require user accounts or multiple permission levels.
 
 | ID | Requirement | Priority |
 |---|---|---|
-| BR-01 | The system shall provide a repeatable simulated landing task using Gymnasium LunarLander. | Must |
+| BR-01 | The system shall provide a repeatable, physics-based simulated landing task for configurable planetary bodies, including Earth and other planets or moons. | Must |
 | BR-02 | The system shall support training an autonomous reinforcement-learning landing agent. | Must |
 | BR-03 | The system shall allow a user to run an episode using an available trained model. | Must |
 | BR-04 | The system shall make the lander's behavior and key telemetry observable through a dashboard. | Must |
 | BR-05 | The system shall evaluate agent performance over a configurable batch of episodes. | Must |
 | BR-06 | The system shall preserve experiment settings and results so runs can be reviewed and reproduced. | Must |
 | BR-07 | The project shall provide setup instructions and a clear technical explanation for reviewers. | Must |
-| BR-08 | The architecture should allow a future custom landing environment without rewriting the entire application. | Should |
+| BR-08 | The architecture shall support adding planetary-body profiles and extending the landing physics without rewriting the agent, evaluation, or dashboard layers. | Must |
 
 ## 4. Functional requirements (FR)
 
@@ -40,8 +40,14 @@ The first release does not require user accounts or multiple permission levels.
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-ENV-01 | The application shall create and reset the configured Gymnasium LunarLander environment. | Must |
+| FR-ENV-01 | The application shall create and reset an AeroPilot Gymnasium-compatible landing environment using a selected planetary-body profile and vehicle configuration. | Must |
 | FR-ENV-02 | The application shall support deterministic reset through an explicitly supplied random seed where supported. | Must |
+| FR-ENV-06 | The environment shall load a planetary-body profile containing configurable physical parameters such as surface gravity and atmospheric properties where applicable. | Must |
+| FR-ENV-07 | The environment shall model the vehicle's relevant landing properties, including mass, thrust capability, fuel or propellant limits, and aerodynamic effects where applicable. | Must |
+| FR-ENV-08 | The environment shall calculate vehicle motion and landing state from the configured body, vehicle, and control inputs using documented physics assumptions. | Must |
+| FR-ENV-09 | The system shall allow supported planetary-body and vehicle parameters to be changed through configuration rather than source-code edits. | Must |
+| FR-ENV-10 | The system shall evaluate safe landing against explicit configurable criteria, including landing-zone bounds, vertical and horizontal speed, and vehicle attitude or stability. | Must |
+| FR-ENV-11 | The environment design shall allow additional planetary profiles to be added without changing the agent interface. | Must |
 | FR-ENV-03 | The simulation runner shall execute environment steps and capture observations, rewards, actions, termination, truncation, and available info. | Must |
 | FR-ENV-04 | The runner shall distinguish successful landing, crash, and other episode endings using documented environment signals. | Must |
 | FR-ENV-05 | The application shall support human-observable rendering for demonstration and dashboard use. | Must |
@@ -57,7 +63,7 @@ The first release does not require user accounts or multiple permission levels.
 | FR-AG-05 | The application shall record training progress and relevant reward information. | Should |
 | FR-AG-06 | The design should permit comparison with a baseline or alternative algorithm in a later iteration. | Should |
 
-PPO remains a candidate from Phase 1. The final algorithm and versions will be confirmed in Phase 3 after compatibility and baseline validation.
+PPO remains a candidate from Phase 1. The final algorithm and versions will be confirmed in Phase 3 after compatibility and baseline validation. The agent must interact through a stable Gymnasium-compatible interface so it can be trained and evaluated against different supported planetary scenarios.
 
 ### 4.3 Evaluation and experiment records
 
@@ -81,6 +87,8 @@ PPO remains a candidate from Phase 1. The final algorithm and versions will be c
 | FR-UI-05 | The dashboard shall display evaluation summaries, including success rate, crash rate, and reward statistics. | Must |
 | FR-UI-06 | The dashboard shall communicate loading, running, completed, and error states clearly. | Must |
 | FR-UI-07 | The dashboard should allow users to select among available model checkpoints and supported configurations. | Should |
+| FR-UI-08 | The dashboard shall allow the user to select a supported planetary-body profile and vehicle configuration before a simulation. | Must |
+| FR-UI-09 | The dashboard shall display the selected world's relevant environmental parameters and the safe-landing criteria for the run. | Must |
 
 Exact layout, chart selection, and dashboard framework are deferred to Phase 4.
 
@@ -90,7 +98,7 @@ Exact layout, chart selection, and dashboard framework are deferred to Phase 4.
 |---|---|---|
 | FR-DOC-01 | The repository shall document installation, environment setup, and commands to run the application. | Must |
 | FR-DOC-02 | The repository shall document how to train, evaluate, and load a model. | Must |
-| FR-DOC-03 | The repository shall document the observation space, action space, reward interpretation, and episode termination behavior used by the baseline. | Must |
+| FR-DOC-03 | The repository shall document the environment observation space, action space, reward interpretation, termination behavior, physics assumptions, planetary parameters, and safe-landing criteria. | Must |
 | FR-DOC-04 | Important technical decisions shall be recorded with context and rationale. | Must |
 | FR-DOC-05 | The repository shall maintain a current project status, completed work, open decisions, and next steps. | Must |
 
@@ -135,16 +143,18 @@ The repository documents are the source of truth. Chat history is useful working
 | NFR-08 | Observability | Important simulation and training failures shall provide actionable logs or error messages. | Must |
 | NFR-09 | Portability | The project shall avoid requiring paid cloud infrastructure for its core workflow. | Must |
 | NFR-10 | Safety and scope | The application shall clearly state that the simulation is educational/research software and is not suitable for real-world vehicle control. | Must |
+| NFR-11 | Physics transparency | Planetary and vehicle models shall document units, assumptions, simplifications, and known limitations; the system shall not imply high-fidelity accuracy where it has not been validated. | Must |
+| NFR-12 | Extensibility | Planetary profiles and vehicle configurations should be data-driven and separated from core simulation and agent logic. | Must |
 
 ## 7. Primary use cases
 
 ### UC-01: Run a landing simulation
 
 **Primary actor:** Project owner, technical reviewer, or portfolio viewer  
-**Preconditions:** Application is installed; a compatible trained model is available.  
+**Preconditions:** Application is installed; a compatible trained model and supported planetary-body/vehicle configuration are available.  
 **Main flow:**
 1. User opens the dashboard.
-2. User selects an available model and supported simulation configuration.
+2. User selects a planetary body, vehicle configuration, available model, and supported simulation settings.
 3. User starts a landing attempt.
 4. The application loads the model and initializes the environment.
 5. The agent selects actions and the environment advances.
@@ -201,7 +211,10 @@ The repository documents are the source of truth. Chat history is useful working
 The first release will be considered functionally complete when:
 
 - [ ] A documented local setup creates a working environment.
-- [ ] The baseline Gymnasium LunarLander environment can be initialized and stepped.
+- [ ] The AeroPilot Gymnasium-compatible physics environment can be initialized and stepped using at least one documented planetary-body profile.
+- [ ] Planetary-body parameters and vehicle parameters can be selected through configuration.
+- [ ] Safe-landing criteria are explicit, measurable, and tested.
+- [ ] The environment architecture supports adding further planetary profiles without changing the agent interface.
 - [ ] An agent can be trained using a documented configuration.
 - [ ] A saved model can be loaded and used to run an episode.
 - [ ] The dashboard displays a simulation and relevant live telemetry.
@@ -228,10 +241,12 @@ Requirements will use stable identifiers (BR, FR, NFR, UC). During implementatio
 These questions must be resolved before Phase 2 is approved or carried into the relevant later phase:
 
 1. **Agent skill format:** Should we target the open Agent Skills convention using `SKILL.md` files, or a specific coding-agent platform's skill format? The proposed structure is platform-neutral in intent, but exact compatibility needs confirmation.
-2. **Dashboard access:** Should the dashboard be a local web application opened in a browser, or a desktop application? Phase 1 confirms a dashboard but does not decide its delivery format.
-3. **Training control:** Should the first release support starting training from the dashboard, or should training initially run through a command-line workflow while the dashboard focuses on simulation and evaluation?
-4. **Experiment storage:** Is local file-based storage sufficient for the first release, or is a small local database preferred? The initial recommendation is file-based records to keep the baseline simple.
-5. **Performance target:** After a baseline run, what minimum success rate should qualify the initial agent as a useful demonstration? We should set this from measured results, not invent a target before experimentation.
+2. **Initial planetary scenarios:** Which bodies should be implemented and validated first? A practical starting set could be Earth, the Moon, and Mars, then expand using additional profiles.
+3. **Physics fidelity:** Should the first milestone use a documented simplified 2D landing model, with a later path to 3D and richer effects? This is a major scope and architecture decision.
+4. **Dashboard access:** Should the dashboard be a local web application opened in a browser, or a desktop application? Phase 1 confirms a dashboard but does not decide its delivery format.
+5. **Training control:** Should the first release support starting training from the dashboard, or should training initially run through a command-line workflow while the dashboard focuses on simulation and evaluation?
+6. **Experiment storage:** Is local file-based storage sufficient for the first release, or is a small local database preferred? The initial recommendation is file-based records to keep the baseline simple.
+7. **Performance target:** After a baseline run, what minimum success rate should qualify the initial agent as a useful demonstration? We should set this from measured results, not invent a target before experimentation.
 
 ## 11. Phase 2 exit criteria
 
