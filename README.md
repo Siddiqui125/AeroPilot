@@ -1,114 +1,177 @@
 # AeroPilot
 
-**An AI-powered rocket landing simulator using reinforcement learning, physics-based simulation, and autonomous flight control.**
+**An engineering-focused autonomous rocket landing simulator using reinforcement learning, physics-based simulation, and autonomous flight control.**
 
-AeroPilot is an engineering and machine-learning project focused on training, testing, and visualizing an autonomous agent that can guide a rocket-like lander toward a safe, controlled landing.
+AeroPilot simulates autonomous descent and safe landing of reusable vertical-landing rockets and spacecraft landers across configurable planetary bodies (Earth, Moon, Mars). The project demonstrates the complete engineering process: requirements → architecture → implementation → testing → documentation.
 
-The project will begin with the [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) ecosystem and its LunarLander environment as a practical baseline. From there, we will build a structured application around simulation, autonomous control, telemetry, and measurable landing performance.
-
-> **Project status:** Concept and discovery  
-> **Implementation status:** Not started
-
-## Vision
-
-Build an end-to-end autonomous landing system that makes the process understandable and measurable: define requirements, model the problem, design the system, train an agent, evaluate its behavior, and communicate the results through a clear visualization.
-
-## Initial objectives
-
-- Understand and document the landing environment, its physics, observations, actions, and rewards.
-- Establish a reproducible simulation baseline.
-- Train an autonomous controller using reinforcement learning.
-- Visualize the lander's state and the agent's decisions during a landing attempt.
-- Measure performance using repeatable evaluation scenarios.
-- Test reliability across different seeds and landing conditions.
-- Document the architecture, experiments, limitations, and results.
-
-## Initial scope
-
-The first version is expected to explore these capabilities:
-
-1. **Simulation engine** - run a repeatable lander environment and expose its state.
-2. **Autonomous controller** - train and evaluate an agent that selects control actions.
-3. **Visualization and telemetry** - show the landing attempt and useful metrics such as position, velocity, angle, reward, and outcome.
-4. **Evaluation** - run multiple episodes and summarize landing success and failure patterns.
-
-The exact feature set and user experience will be finalized during requirements and design. We will keep the first milestone focused on a working, measurable landing agent before expanding the simulator.
-
-## Development approach
-
-We will follow a staged software-development lifecycle. Each phase will produce a reviewed artifact before implementation moves forward.
-
-| Phase | Focus | Main deliverable |
-|---|---|---|
-| 1. Discovery | Problem, vision, goals, and project boundaries | Project proposal |
-| 2. Requirements | Users, use cases, functional and non-functional requirements | Requirements specification |
-| 3. Logic and architecture | Environment, state/action model, reward strategy, components, and data flow | Technical design |
-| 4. UI/UX design | Simulation view, controls, telemetry, and results experience | Interface design |
-| 5. Implementation | Environment setup, baseline, agent training, and visualization | Working application |
-| 6. Testing and validation | Unit, integration, reproducibility, and agent-performance tests | Test and evaluation report |
-| 7. Documentation and release | Setup guide, architecture, experiment results, and demo | Portfolio-ready release |
-
-## Initial technical direction
-
-These are candidates, not final decisions:
-
-- **Language:** Python
-- **Environment/API:** Gymnasium
-- **Starting environment:** LunarLander
-- **Reinforcement learning:** Stable-Baselines3 with an algorithm such as PPO, subject to baseline experiments
-- **Visualization:** Pygame or a lightweight dashboard, selected during design
-- **Testing:** Pytest plus repeatable simulation evaluations
-- **Version control:** Git and GitHub
-
-We will verify library compatibility and choose the final stack during technical planning.
-
-## Success criteria to define
-
-The project should be evaluated with explicit metrics rather than a single successful demo. Candidate measures include:
-
-- Landing success rate across a fixed evaluation set
-- Mean and distribution of episode rewards
-- Final horizontal and vertical speed
-- Final landing position and angle
-- Crash rate and other failure categories
-- Training time and evaluation reproducibility
-
-Target thresholds will be agreed during requirements and baseline experiments.
-
-## Repository structure (planned)
-
-```text
-AeroPilot/
-├── docs/
-│   ├── proposal/
-│   ├── requirements/
-│   ├── architecture/
-│   ├── design/
-│   └── testing/
-├── src/
-│   └── aeropilot/
-├── tests/
-├── experiments/
-├── configs/
-├── README.md
-└── pyproject.toml
-```
-
-The structure will evolve as the architecture becomes clearer.
-
-## Reference
-
-- [Farama Foundation Gymnasium](https://github.com/Farama-Foundation/Gymnasium)
-- [Gymnasium LunarLander documentation](https://gymnasium.farama.org/environments/box2d/lunar_lander/)
-
-## Working principles
-
-- Make design decisions explicit and record why they were made.
-- Keep experiments reproducible with documented configurations and random seeds.
-- Separate simulation, agent logic, visualization, and evaluation where practical.
-- Test behavior and report limitations honestly.
-- Build incrementally, reviewing each phase before moving to the next.
+> **Project status:** Phase 2 complete — Requirements approved  
+> **Implementation status:** Phase 3 (Architecture & Design) in progress  
+> **Repository:** [Siddiqui125/AeroPilot](https://github.com/Siddiqui125/AeroPilot)
 
 ---
 
-**Next step:** Complete Phase 1, the project proposal and discovery, then define and approve the requirements before writing application code.
+## Vision
+
+Build an engineering simulation platform where a user can:
+- Configure planetary body, vehicle, and landing conditions
+- Train an autonomous RL agent (PPO via Stable-Baselines3)
+- Watch the agent attempt a landing with live telemetry
+- Evaluate performance over statistically rigorous episode batches
+- Reproduce any experiment from saved configuration and seeds
+
+---
+
+## Current Capabilities (Phase 2 Baseline)
+
+| Area | Status |
+|------|--------|
+| **Planetary profiles** | Earth, Moon, Mars — gravity, atmosphere, wind, surface properties |
+| **Vehicle configs** | Falcon 9-style VTV rocket + Apollo LM-style lander (mass, inertia, engines, legs, TVC/RCS) |
+| **Physics** | 2D planar, fixed 1/60s timestep, RK4 integration, inverse-square gravity, exponential atmosphere, Dryden wind, spring-damper legs, simplified plume interaction |
+| **Landing criteria** | 8 measurable thresholds → 7 outcome classifications (SUCCESS, HARD_LANDING, CRASH, TIP_OVER, ABORT_*) |
+| **Observation space** | 21D continuous (pos, vel, angle, propellant, legs, wind, atm, mass, phase) |
+| **Action spaces** | 2D continuous (throttle + gimbal) for rocket / 3D continuous (main + RCS pitch/yaw) for lander |
+| **Reward function** | Physics-informed dense shaping + terminal rewards aligned to engineering criteria |
+| **Training** | PPO (SB3) with documented baseline config, TensorBoard + CSV logging |
+| **Evaluation** | 100 episodes, fixed seed set (0–99), bootstrap 95% CI, experiment metadata |
+| **Dashboard** | Streamlit (planned) — simulation view, live telemetry, evaluation summaries |
+| **Experiment storage** | File-based `experiments/{timestamp}_{hash}/` with config, metrics, model, logs |
+
+---
+
+## Development Phases
+
+| Phase | Focus | Deliverable | Status |
+|-------|-------|-------------|--------|
+| 1. Discovery | Problem, vision, goals, boundaries | Project proposal | ✅ **Approved** |
+| 2. Requirements | Users, use cases, FR/NFR, acceptance criteria | Requirements specification | ✅ **Approved** |
+| 3. Architecture | Environment, state/action model, reward, components, data flow | Technical design | 🔄 **In progress** |
+| 4. UI/UX Design | Simulation view, controls, telemetry, results experience | Interface design | ⏳ Pending |
+| 5. Implementation | Environment, baseline, agent training, visualization | Working application | ⏳ Pending |
+| 6. Testing & Validation | Unit, integration, reproducibility, agent-performance tests | Test & evaluation report | ⏳ Pending |
+| 7. Documentation & Release | Setup guide, architecture, experiment results, demo | Portfolio-ready release | ⏳ Pending |
+
+---
+
+## Technical Stack (Baselined)
+
+| Component | Choice | Rationale |
+|-----------|--------|-----------|
+| Language | Python 3.11+ | Simulation & ML ecosystem |
+| Environment API | Gymnasium (`gymnasium.Env`) | Standard RL interface |
+| Physics | Custom 2D (NumPy/SciPy) | Full control, documented assumptions |
+| RL Library | Stable-Baselines3 (PPO) | Mature, well-documented, Gymnasium-native |
+| Config | YAML + Pydantic validation | Type-safe, human-readable |
+| Dashboard | Streamlit | Pure Python, browser-based, auto-reload |
+| Testing | Pytest + hypothesis | Property-based testing for physics |
+| Packaging | `uv` / `pyproject.toml` | Fast, reproducible installs |
+| Experiment tracking | File-based (JSON/YAML/CSV) | Simple, git-friendly, no DB |
+
+---
+
+## Repository Structure
+
+```
+AeroPilot/
+├── configs/
+│   ├── planets/           # Earth, Moon, Mars YAML profiles
+│   ├── vehicles/          # Rocket VTV, Lander YAML configs
+│   ├── landing_criteria.yaml
+│   └── train_ppo.yaml
+├── docs/
+│   ├── proposal/
+│   │   └── PROJECT_PROPOSAL.md
+│   ├── requirements/
+│   │   └── REQUIREMENTS_DRAFT.md
+│   ├── architecture/      # Phase 3 output
+│   ├── design/            # Phase 4 output
+│   └── testing/           # Phase 6 output
+├── experiments/           # Generated: timestamp_hash/{config,metrics,model,logs}
+├── src/
+│   └── aeropilot/
+│       ├── __init__.py
+│       ├── config/        # Pydantic models, YAML loading
+│       ├── env/           # AeroPilotEnv (Gymnasium), physics, reward
+│       ├── agent/         # Training, evaluation, model I/O
+│       ├── eval/          # Batch evaluation, statistics, CI
+│       ├── dashboard/     # Streamlit app
+│       └── cli.py         # aeropilot train/eval/dashboard
+├── tests/
+│   ├── test_physics.py
+│   ├── test_reward.py
+│   ├── test_config.py
+│   └── test_env.py
+├── AGENTS.md              # AI agent instructions
+├── pyproject.toml
+├── uv.lock
+└── README.md
+```
+
+---
+
+## Quick Start (Planned)
+
+```bash
+# Install
+uv sync                    # or: pip install -e .
+
+# Train baseline agent
+aeropilot train --config configs/train_ppo.yaml
+
+# Evaluate (100 episodes, fixed seeds)
+aeropilot eval --model experiments/.../model.zip --episodes 100
+
+# Launch dashboard
+aeropilot dashboard        # opens Streamlit in browser
+```
+
+---
+
+## Success Metrics (To Be Baselined After Phase 5)
+
+| Metric | Target (Hypothesis) |
+|--------|---------------------|
+| Landing success rate (Moon, rocket) | ≥ 80% |
+| Landing success rate (Earth, rocket) | ≥ 60% |
+| Landing success rate (Mars, lander) | ≥ 50% |
+| Mean final vertical speed (success) | < 1.5 m/s |
+| Mean final horizontal speed (success) | < 0.3 m/s |
+| Mean final attitude (success) | < 1.5° |
+| Training time (1M steps, M2/RTX3060) | < 30 min |
+| Evaluation time (100 episodes) | < 60 s |
+
+*Targets will be validated against measured baselines, not invented.*
+
+---
+
+## Documentation
+
+- [Project Proposal (Phase 1)](docs/proposal/PROJECT_PROPOSAL.md)
+- [Requirements Specification (Phase 2)](docs/requirements/REQUIREMENTS_DRAFT.md)
+- [Architecture Design (Phase 3)](docs/architecture/) — *in progress*
+
+---
+
+## Working Principles
+
+- Make design decisions explicit and record rationale in `docs/decisions/`
+- Keep experiments reproducible: documented configs, seeds, versions, model checkpoints
+- Separate simulation, agent logic, visualization, and evaluation into distinct modules
+- Test behavior and report limitations honestly — no cherry-picked demos
+- Build incrementally, reviewing each phase before moving to the next
+- Physics transparency: document units, assumptions, simplifications, known limitations
+
+---
+
+## License
+
+MIT License — see `LICENSE` for details.
+
+---
+
+## References
+
+- [Farama Foundation Gymnasium](https://github.com/Farama-Foundation/Gymnasium)
+- [Stable-Baselines3 Documentation](https://stable-baselines3.readthedocs.io/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [NASA Technical Standards for Landing Systems](https://standards.nasa.gov/)
