@@ -9,7 +9,7 @@
 
 This document translates the approved project proposal into requirements that can be designed, implemented, and verified. It is a working draft. Requirements are not approved until reviewed by the project owner.
 
-AeroPilot's goal is to simulate autonomous rocket/lander descent and safe landing across configurable planetary bodies, including Earth and other planets or moons. Python is the primary implementation language. Gymnasium is the reinforcement-learning environment interface and a reference for environment design; its LunarLander example may be used as a learning benchmark, but it is not the project's complete multi-planet physics model. AeroPilot will develop a configurable physics environment that models the selected body's relevant conditions and the vehicle's landing dynamics.
+AeroPilot's goal is to simulate autonomous rocket and spacecraft-lander descent and safe landing across configurable planetary bodies. The initial supported bodies are Earth, the Moon, and Mars, with an extensible path to additional planets and moons. The first simulation dimension is 2D. Both reusable vertical-landing rockets and spacecraft landers are in scope, represented by configurable vehicle models. Python is the primary implementation language. Gymnasium is the reinforcement-learning environment interface and a reference for environment design; its LunarLander example may be used as a learning benchmark, but it is not the project's complete multi-planet physics model. AeroPilot will develop a configurable physics environment that models each selected body's relevant conditions and each vehicle's landing dynamics.
 
 ## 2. Stakeholders and user roles
 
@@ -48,6 +48,9 @@ The first release does not require user accounts or multiple permission levels.
 | FR-ENV-09 | The system shall allow supported planetary-body and vehicle parameters to be changed through configuration rather than source-code edits. | Must |
 | FR-ENV-10 | The system shall evaluate safe landing against explicit configurable criteria, including landing-zone bounds, vertical and horizontal speed, and vehicle attitude or stability. | Must |
 | FR-ENV-11 | The environment design shall allow additional planetary profiles to be added without changing the agent interface. | Must |
+| FR-ENV-12 | The first release shall implement a 2D landing simulation; a 3D simulation is outside the first-release scope. | Must |
+| FR-ENV-13 | The first release shall support both reusable vertical-landing rocket vehicles and spacecraft lander vehicles through configurable vehicle models. | Must |
+| FR-ENV-14 | The initial planetary profiles shall include Earth, the Moon, and Mars, with documented values and modeling assumptions for each. | Must |
 | FR-ENV-03 | The simulation runner shall execute environment steps and capture observations, rewards, actions, termination, truncation, and available info. | Must |
 | FR-ENV-04 | The runner shall distinguish successful landing, crash, and other episode endings using documented environment signals. | Must |
 | FR-ENV-05 | The application shall support human-observable rendering for demonstration and dashboard use. | Must |
@@ -89,6 +92,7 @@ PPO remains a candidate from Phase 1. The final algorithm and versions will be c
 | FR-UI-07 | The dashboard should allow users to select among available model checkpoints and supported configurations. | Should |
 | FR-UI-08 | The dashboard shall allow the user to select a supported planetary-body profile and vehicle configuration before a simulation. | Must |
 | FR-UI-09 | The dashboard shall display the selected world's relevant environmental parameters and the safe-landing criteria for the run. | Must |
+| FR-UI-10 | The dashboard shall allow selection between the supported vertical-landing rocket and spacecraft-lander vehicle models. | Must |
 
 Exact layout, chart selection, and dashboard framework are deferred to Phase 4.
 
@@ -211,7 +215,8 @@ The repository documents are the source of truth. Chat history is useful working
 The first release will be considered functionally complete when:
 
 - [ ] A documented local setup creates a working environment.
-- [ ] The AeroPilot Gymnasium-compatible physics environment can be initialized and stepped using at least one documented planetary-body profile.
+- [ ] The 2D AeroPilot Gymnasium-compatible physics environment can be initialized and stepped for Earth, the Moon, and Mars using documented planetary profiles.
+- [ ] Both vertical-landing rocket and spacecraft-lander vehicle models can be selected and simulated.
 - [ ] Planetary-body parameters and vehicle parameters can be selected through configuration.
 - [ ] Safe-landing criteria are explicit, measurable, and tested.
 - [ ] The environment architecture supports adding further planetary profiles without changing the agent interface.
@@ -241,14 +246,22 @@ Requirements will use stable identifiers (BR, FR, NFR, UC). During implementatio
 These questions must be resolved before Phase 2 is approved or carried into the relevant later phase:
 
 1. **Agent skill format:** Should we target the open Agent Skills convention using `SKILL.md` files, or a specific coding-agent platform's skill format? The proposed structure is platform-neutral in intent, but exact compatibility needs confirmation.
-2. **Initial planetary scenarios:** Which bodies should be implemented and validated first? A practical starting set could be Earth, the Moon, and Mars, then expand using additional profiles.
-3. **Physics fidelity:** Should the first milestone use a documented simplified 2D landing model, with a later path to 3D and richer effects? This is a major scope and architecture decision.
-4. **Dashboard access:** Should the dashboard be a local web application opened in a browser, or a desktop application? Phase 1 confirms a dashboard but does not decide its delivery format.
-5. **Training control:** Should the first release support starting training from the dashboard, or should training initially run through a command-line workflow while the dashboard focuses on simulation and evaluation?
-6. **Experiment storage:** Is local file-based storage sufficient for the first release, or is a small local database preferred? The initial recommendation is file-based records to keep the baseline simple.
-7. **Performance target:** After a baseline run, what minimum success rate should qualify the initial agent as a useful demonstration? We should set this from measured results, not invent a target before experimentation.
+2. **Dashboard access:** Should the dashboard be a local web application opened in a browser, or a desktop application? Phase 1 confirms a dashboard but does not decide its delivery format.
+3. **Training control:** Should the first release support starting training from the dashboard, or should training initially run through a command-line workflow while the dashboard focuses on simulation and evaluation?
+4. **Experiment storage:** Is local file-based storage sufficient for the first release, or is a small local database preferred? The initial recommendation is file-based records to keep the baseline simple.
+5. **Performance target:** After a baseline run, what minimum success rate should qualify the initial agent as a useful demonstration? We should set this from measured results, not invent a target before experimentation.
 
-## 11. Phase 2 exit criteria
+## 11. Confirmed project-owner decisions
+
+The following scope decisions were confirmed by the project owner and are reflected in this requirements draft:
+
+1. **Initial planetary bodies:** Earth, the Moon, and Mars.
+2. **Simulation dimension:** 2D for the first release. A future 3D extension may be considered separately.
+3. **Vehicle types:** Both reusable vertical-landing rockets and spacecraft landers are in scope.
+
+These are confirmed requirements, not open questions. Detailed equations, parameter values, vehicle configurations, and model fidelity will be specified and validated during Phase 3 architecture and design.
+
+## 12. Phase 2 exit criteria
 
 - [ ] Business requirements reviewed and approved.
 - [ ] Functional requirements reviewed and approved.
