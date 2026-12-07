@@ -4,8 +4,8 @@
 
 AeroPilot simulates autonomous descent and safe landing of reusable vertical-landing rockets and spacecraft landers across configurable planetary bodies (Earth, Moon, Mars). The project demonstrates the complete engineering process: requirements → architecture → implementation → testing → documentation.
 
-> **Project status:** Phase 2 complete — Requirements approved  
-> **Implementation status:** Phase 3 (Architecture & Design) in progress  
+> **Project status:** Phase 3 complete — Architecture & Implementation done  
+> **Implementation status:** Phase 4 (UI/UX Design) in progress  
 > **Repository:** [Siddiqui125/AeroPilot](https://github.com/Siddiqui125/AeroPilot)
 
 ---
@@ -21,7 +21,7 @@ Build an engineering simulation platform where a user can:
 
 ---
 
-## Current Capabilities (Phase 2 Baseline)
+## Current Capabilities (Phase 3 Complete)
 
 | Area | Status |
 |------|--------|
@@ -32,10 +32,82 @@ Build an engineering simulation platform where a user can:
 | **Observation space** | 21D continuous (pos, vel, angle, propellant, legs, wind, atm, mass, phase) |
 | **Action spaces** | 2D continuous (throttle + gimbal) for rocket / 3D continuous (main + RCS pitch/yaw) for lander |
 | **Reward function** | Physics-informed dense shaping + terminal rewards aligned to engineering criteria |
-| **Training** | PPO (SB3) with documented baseline config, TensorBoard + CSV logging |
-| **Evaluation** | 100 episodes, fixed seed set (0–99), bootstrap 95% CI, experiment metadata |
-| **Dashboard** | Streamlit (planned) — simulation view, live telemetry, evaluation summaries |
+| **Training** | PPO (SB3) with SubprocVecEnv, checkpoint/eval callbacks, TensorBoard logging |
+| **Evaluation** | 100 episodes, fixed seed set (0–99), Wilson score CI, bootstrap CI, outcome breakdown |
+| **Dashboard** | Streamlit — simulation view, live telemetry, config selectors, results browser |
 | **Experiment storage** | File-based `experiments/{timestamp}_{hash}/` with config, metrics, model, logs |
+
+---
+
+## Demo
+
+### Quick Start
+
+```bash
+# Clone and install
+git clone https://github.com/Siddiqui125/AeroPilot
+cd AeroPilot
+pip install -e .
+
+# Run a quick simulation with random policy
+python -c "
+from aeropilot.env import AeroPilotEnv
+import numpy as np
+
+env = AeroPilotEnv(planet='earth', vehicle='rocket_vtv', render_mode='rgb_array')
+obs, info = env.reset(seed=42)
+for i in range(200):
+    action = env.action_space.sample()  # Random action
+    obs, reward, terminated, truncated, info = env.step(action)
+    if terminated or truncated:
+        print(f'Outcome: {info[\"outcome\"]}, Reward: {info[\"episode_reward\"]:.1f}')
+        break
+env.close()
+"
+```
+
+### Train an Agent
+
+```bash
+# Train PPO on Earth with rocket_vtv (8 parallel envs)
+aeropilot train --config configs/train_ppo.yaml
+
+# Or with custom output directory
+aeropilot train --config configs/train_ppo.yaml --output experiments/my_run
+```
+
+### Evaluate a Trained Model
+
+```bash
+# Evaluate with 100 episodes, fixed seeds, statistical rigor
+aeropilot eval --model experiments/20260115_143022_abc123/model.zip --episodes 100
+
+# Output: success rate with 95% CI, outcome breakdown, final state stats
+```
+
+### Launch Dashboard
+
+```bash
+# Opens browser at http://localhost:8501
+aeropilot dashboard
+```
+
+**Dashboard features:**
+- Real-time simulation view (60 FPS matplotlib rendering)
+- Live telemetry: position, velocity, angle, fuel, leg status
+- Config selectors: planet, vehicle, trained model, seed
+- Episode outcome banner with color coding
+- Evaluation results browser with summary statistics
+
+### Check System Info
+
+```bash
+# Show available planets, vehicles, and configs
+aeropilot info
+
+# Show version
+aeropilot version
+```
 
 ---
 
@@ -45,11 +117,10 @@ Build an engineering simulation platform where a user can:
 |-------|-------|-------------|--------|
 | 1. Discovery | Problem, vision, goals, boundaries | Project proposal | ✅ **Approved** |
 | 2. Requirements | Users, use cases, FR/NFR, acceptance criteria | Requirements specification | ✅ **Approved** |
-| 3. Architecture | Environment, state/action model, reward, components, data flow | Technical design | 🔄 **In progress** |
-| 4. UI/UX Design | Simulation view, controls, telemetry, results experience | Interface design | ⏳ Pending |
-| 5. Implementation | Environment, baseline, agent training, visualization | Working application | ⏳ Pending |
-| 6. Testing & Validation | Unit, integration, reproducibility, agent-performance tests | Test & evaluation report | ⏳ Pending |
-| 7. Documentation & Release | Setup guide, architecture, experiment results, demo | Portfolio-ready release | ⏳ Pending |
+| 3. Architecture | Environment, state/action model, reward, components, data flow | Technical design + Implementation | ✅ **Complete** |
+| 4. UI/UX Design | Simulation view, controls, telemetry, results experience | Interface design | 🔄 **In progress** |
+| 5. Testing & Validation | Unit, integration, reproducibility, agent-performance tests | Test & evaluation report | ⏳ Pending |
+| 6. Documentation & Release | Setup guide, architecture, experiment results, demo | Portfolio-ready release | ⏳ Pending |
 
 ---
 
@@ -83,9 +154,10 @@ AeroPilot/
 │   │   └── PROJECT_PROPOSAL.md
 │   ├── requirements/
 │   │   └── REQUIREMENTS_DRAFT.md
-│   ├── architecture/      # Phase 3 output
+│   ├── architecture/
+│   │   └── ARCHITECTURE.md
 │   ├── design/            # Phase 4 output
-│   └── testing/           # Phase 6 output
+│   └── testing/           # Phase 5 output
 ├── experiments/           # Generated: timestamp_hash/{config,metrics,model,logs}
 ├── src/
 │   └── aeropilot/
@@ -109,7 +181,7 @@ AeroPilot/
 
 ---
 
-## Quick Start (Planned)
+## Quick Start
 
 ```bash
 # Install
@@ -148,7 +220,8 @@ aeropilot dashboard        # opens Streamlit in browser
 
 - [Project Proposal (Phase 1)](docs/proposal/PROJECT_PROPOSAL.md)
 - [Requirements Specification (Phase 2)](docs/requirements/REQUIREMENTS_DRAFT.md)
-- [Architecture Design (Phase 3)](docs/architecture/) — *in progress*
+- [Architecture Design (Phase 3)](docs/architecture/ARCHITECTURE.md)
+- [UI/UX Design (Phase 4)](docs/design/) — *in progress*
 
 ---
 

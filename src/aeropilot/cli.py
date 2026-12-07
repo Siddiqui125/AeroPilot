@@ -31,7 +31,7 @@ def train(
     device: str = typer.Option("auto", "--device", help="Device: auto, cpu, cuda"),
 ):
     """Train PPO agent for rocket landing."""
-    console.print(Panel.fit("🚀 [bold]AeroPilot Training[/bold]", border_style="blue"))
+    console.print(Panel.fit("ROCKET [bold]AeroPilot Training[/bold]", border_style="blue"))
 
     # Load config
     config_name = config.stem
@@ -162,7 +162,7 @@ def info(
     vehicle: str = typer.Option(None, "--vehicle", "-v", help="Vehicle name"),
 ):
     """Print configuration information."""
-    console.print(Panel.fit("ℹ️ [bold]AeroPilot Config Info[/bold]", border_style="cyan"))
+    console.print(Panel.fit("INFO [bold]AeroPilot Config Info[/bold]", border_style="cyan"))
 
     if planet:
         p = load_planet(planet)

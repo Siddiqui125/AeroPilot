@@ -8,8 +8,8 @@ This document provides authoritative context for AI coding assistants working on
 
 **AeroPilot** is an engineering-focused autonomous rocket landing simulator. It simulates descent and landing of reusable vertical-landing rockets and spacecraft landers on Earth, Moon, and Mars using a custom 2D physics environment and reinforcement learning (PPO via Stable-Baselines3).
 
-**Current Phase:** Phase 3 — Technical Architecture & Design (in progress)
-**Previous Phases:** Phase 1 (Discovery) ✅, Phase 2 (Requirements) ✅
+**Current Phase:** Phase 4 — UI/UX Design (in progress)  
+**Previous Phases:** Phase 1 (Discovery) ✅, Phase 2 (Requirements) ✅, Phase 3 (Architecture & Implementation) ✅
 
 ---
 
@@ -17,10 +17,10 @@ This document provides authoritative context for AI coding assistants working on
 
 | Document | Purpose |
 |----------|---------|
-| `README.md` | Project overview, status, stack, quick start |
+| `README.md` | Project overview, status, stack, quick start, demo |
 | `docs/proposal/PROJECT_PROPOSAL.md` | Phase 1: Vision, goals, constraints, risks |
 | `docs/requirements/REQUIREMENTS_DRAFT.md` | **Phase 2: Complete approved requirements** — all FRs, NFRs, UC, acceptance criteria |
-| `docs/architecture/` | Phase 3 output (to be created) |
+| `docs/architecture/ARCHITECTURE.md` | **Phase 3: Technical architecture** — module breakdown, data flows, interfaces |
 | `docs/project/PROJECT_STATUS.md` | Current phase, progress, blockers, next actions |
 | `docs/project/DECISIONS.md` | Decision log with rationale |
 | `docs/project/ROADMAP.md` | Phases and milestone tracking |
@@ -50,42 +50,42 @@ This document provides authoritative context for AI coding assistants working on
 
 ---
 
-## Module Structure (Planned)
+## Module Structure (Implemented ✅)
 
 ```
 src/aeropilot/
 ├── __init__.py
-├── config/              # Pydantic models, YAML loading, validation
+├── config/              # Pydantic models, YAML loading, validation ✅
 │   ├── __init__.py
 │   ├── planetary.py     # PlanetProfile, AtmosphereModel, WindModel
 │   ├── vehicle.py       # VehicleConfig, EngineConfig, LegConfig
 │   ├── landing.py       # LandingCriteria, OutcomeClassification
 │   ├── training.py      # TrainingConfig, PPO hyperparameters
 │   └── loader.py        # load_config(), validate(), merge()
-├── env/                 # Gymnasium environment, physics, reward
+├── env/                 # Gymnasium environment, physics, reward ✅
 │   ├── __init__.py
 │   ├── aeropilot_env.py # AeroPilotEnv (gymnasium.Env)
 │   ├── physics.py       # 2D dynamics, RK4 integration, forces
 │   ├── reward.py        # compute_reward(), terminal/dense components
 │   ├── rendering.py     # human/rgb_array render modes
 │   └── spaces.py        # ObservationSpace, ActionSpace definitions
-├── agent/               # Training, evaluation, model I/O
+├── agent/               # Training, evaluation, model I/O ✅
 │   ├── __init__.py
 │   ├── train.py         # train_ppo(), callbacks, logging
 │   ├── evaluate.py      # evaluate_model(), batch episodes
 │   ├── model_io.py      # save/load with metadata
-│   └── baselines.py     # Random agent, PID heuristic baselines
-├── eval/                # Batch evaluation, statistics
+│   └── baselines.py     # Random agent, PID heuristic baselines (stub)
+├── eval/                # Batch evaluation, statistics ✅
 │   ├── __init__.py
 │   ├── runner.py        # EvaluationRunner, fixed seed sets
 │   ├── statistics.py    # Aggregates, bootstrap CI, significance
 │   └── storage.py       # Experiment persistence (file-based)
-├── dashboard/           # Streamlit app
+├── dashboard/           # Streamlit app ✅
 │   ├── __init__.py
 │   ├── app.py           # Main Streamlit entry
-│   ├── components/      # Telemetry, simulation view, controls
-│   └── state.py         # Session state management
-└── cli.py               # Typer CLI: train, eval, dashboard
+│   ├── components/      # Telemetry, simulation view, controls (stub)
+│   └── state.py         # Session state management (stub)
+└── cli.py               # Typer CLI: train, eval, dashboard ✅
 ```
 
 ---
@@ -178,8 +178,19 @@ leg_damper_c_Nsm: 50000
 footpad_radius_m: 0.3
 cross_section_m2: 10.2
 drag_coeff: 0.5
-engine_count: 1
-engine_positions_m: [[0, 0, -3.0]]
+engines:
+  - position_m: [0, 0, -3.0]
+    max_thrust_N: 400000
+    min_thrust_N: 40000
+    isp_s: 350
+    gimbal_limit_deg: 12
+    gimbal_rate_limit_deg_s: 20
+legs:
+  count: 4
+  stroke_m: 1.5
+  spring_k_Nm: 500000
+  damper_c_Nsm: 50000
+  footpad_radius_m: 0.3
 ```
 
 ---
