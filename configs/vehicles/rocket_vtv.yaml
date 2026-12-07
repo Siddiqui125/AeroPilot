@@ -1,0 +1,23 @@
+vehicle_type: "rocket_vtv"
+dry_mass_kg: 22000
+propellant_mass_kg: 4000
+cg_location_m: [0, 0, 2.8]
+inertia_tensor_kgm2:
+  - [12000, 0, 0]
+  - [0, 12000, 0]
+  - [0, 0, 8000]
+engines:
+  - position_m: [0, 0, -3.0]
+    max_thrust_N: 400000
+    min_thrust_N: 40000
+    isp_s: 350
+    gimbal_limit_deg: 12
+    gimbal_rate_limit_deg_s: 20
+legs:
+  count: 4
+  stroke_m: 1.5
+  spring_k_Nm: 500000
+  damper_c_Nsm: 50000
+  footpad_radius_m: 0.3
+cross_section_m2: 10.2
+drag_coeff: 0.5

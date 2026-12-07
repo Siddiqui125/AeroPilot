@@ -18,7 +18,24 @@ class ConfigError(Exception):
     pass
 
 
-CONFIG_DIR = Path(__file__).parent.parent.parent.parent / "configs"
+def get_config_dir() -> Path:
+    """Get config directory, works from both package and test contexts."""
+    # Try package-relative first
+    pkg_config = Path(__file__).parent.parent.parent.parent / "configs"
+    if pkg_config.exists():
+        return pkg_config
+    # Fallback: try current working directory
+    cwd_config = Path.cwd() / "configs"
+    if cwd_config.exists():
+        return cwd_config
+    # Fallback: try parent of cwd (when running from tests/)
+    parent_config = Path.cwd().parent / "configs"
+    if parent_config.exists():
+        return parent_config
+    return pkg_config  # Default, will raise appropriate error
+
+
+CONFIG_DIR = get_config_dir()
 
 
 def load_yaml(path: Path) -> dict[str, Any]:

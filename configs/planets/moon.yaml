@@ -1,0 +1,12 @@
+name: "Moon"
+gravity: 1.62
+gravity_model: "inverse_square"
+reference_radius: 1737400
+has_atmosphere: false
+sea_level_density: 0.0
+scale_height: 0
+density_model: "none"
+wind_model: "none"
+surface_friction: 0.5
+surface_bearing_capacity_kpa: 100
+max_slope_deg: 10

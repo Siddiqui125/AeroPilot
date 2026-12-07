@@ -1,0 +1,27 @@
+vehicle_type: "lander"
+dry_mass_kg: 4500
+propellant_mass_kg: 8200
+cg_location_m: [0, 0, 1.2]
+inertia_tensor_kgm2:
+  - [2500, 0, 0]
+  - [0, 2500, 0]
+  - [0, 0, 1800]
+engines:
+  - position_m: [0, 0, -1.5]
+    max_thrust_N: 45000
+    min_thrust_N: 4500
+    isp_s: 311
+    gimbal_limit_deg: 6
+    gimbal_rate_limit_deg_s: 10
+legs:
+  count: 4
+  stroke_m: 0.9
+  spring_k_Nm: 200000
+  damper_c_Nsm: 20000
+  footpad_radius_m: 0.4
+cross_section_m2: 4.5
+drag_coeff: 1.2
+rcs:
+  thruster_count: 16
+  thrust_N: 450
+  positions_m: []

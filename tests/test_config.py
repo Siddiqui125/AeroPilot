@@ -235,12 +235,33 @@ class TestConfigLoader:
     def test_merge_configs(self):
         from aeropilot.config import PlanetProfile
         base = PlanetProfile(name="Base", gravity=9.8, has_atmosphere=False)
-        override = {"gravity": 3.71, "has_atmosphere": True, "sea_level_density": 0.02}
+        override = {"gravity": 3.71, "has_atmosphere": True, "sea_level_density": 0.02, "scale_height": 11100}
         merged = merge_configs(base, override)
         assert merged.gravity == 3.71
         assert merged.has_atmosphere is True
         assert merged.sea_level_density == 0.02
+        assert merged.scale_height == 11100
         assert merged.name == "Base"  # Unchanged
+
+    def test_merge_configs_nested(self):
+        """Test deep merge of nested configs."""
+        from aeropilot.config import VehicleConfig, EngineConfig, LegConfig
+        base = VehicleConfig(
+            vehicle_type=VehicleType.ROCKET_VTV,
+            dry_mass_kg=1000,
+            propellant_mass_kg=100,
+            cg_location_m=[0,0,1],
+            inertia_tensor_kgm2=[[100,0,0],[0,100,0],[0,0,50]],
+            engines=[EngineConfig(position_m=[0,0,-1], max_thrust_N=1000, min_thrust_N=100, isp_s=300)],
+            legs=LegConfig(count=4, stroke_m=1, spring_k_Nm=1000, damper_c_Nsm=100, footpad_radius_m=0.1),
+            cross_section_m2=1,
+        )
+        # Override requires full engine config since it's a list replacement
+        override = {"dry_mass_kg": 2000, "engines": [{"position_m": [0,0,-1], "max_thrust_N": 2000, "min_thrust_N": 100, "isp_s": 300}]}
+        merged = merge_configs(base, override)
+        assert merged.dry_mass_kg == 2000
+        assert merged.engines[0].max_thrust_N == 2000
+        assert merged.engines[0].min_thrust_N == 100  # Preserved from override
 
 
 if __name__ == "__main__":

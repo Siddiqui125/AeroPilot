@@ -1,0 +1,12 @@
+name: "Mars"
+gravity: 3.71
+gravity_model: "inverse_square"
+reference_radius: 3389500
+has_atmosphere: true
+sea_level_density: 0.020
+scale_height: 11100
+density_model: "exponential"
+wind_model: "dryden"
+surface_friction: 0.6
+surface_bearing_capacity_kpa: 150
+max_slope_deg: 5
