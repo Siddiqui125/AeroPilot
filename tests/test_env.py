@@ -143,7 +143,7 @@ class TestAeroPilotEnv:
 
     def test_observation_contains_valid_values(self, env):
         env.reset(seed=42)
-        obs, _ = env.step(env.action_space.sample())
+        obs, _, _, _, _ = env.step(env.action_space.sample())
         # No NaN or Inf
         assert np.all(np.isfinite(obs))
         # Propellant fraction in [0, 1]
