@@ -70,17 +70,17 @@ env.close()
 
 ```bash
 # Train PPO on Earth with rocket_vtv (8 parallel envs)
-aeropilot train --config configs/train_ppo.yaml
+PYTHONPATH=src python -m aeropilot.cli train --config configs/train_ppo.yaml
 
 # Or with custom output directory
-aeropilot train --config configs/train_ppo.yaml --output experiments/my_run
+PYTHONPATH=src python -m aeropilot.cli train --config configs/train_ppo.yaml --output experiments/my_run
 ```
 
 ### Evaluate a Trained Model
 
 ```bash
 # Evaluate with 100 episodes, fixed seeds, statistical rigor
-aeropilot eval --model experiments/20260115_143022_abc123/model.zip --episodes 100
+PYTHONPATH=src python -m aeropilot.cli eval --model experiments/20260115_143022_abc123/model.zip --episodes 100
 
 # Output: success rate with 95% CI, outcome breakdown, final state stats
 ```
@@ -89,7 +89,7 @@ aeropilot eval --model experiments/20260115_143022_abc123/model.zip --episodes 1
 
 ```bash
 # Opens browser at http://localhost:8501
-aeropilot dashboard
+PYTHONPATH=src python -m aeropilot.cli dashboard
 ```
 
 **Dashboard features:**
@@ -103,10 +103,10 @@ aeropilot dashboard
 
 ```bash
 # Show available planets, vehicles, and configs
-aeropilot info
+PYTHONPATH=src python -m aeropilot.cli info
 
 # Show version
-aeropilot version
+PYTHONPATH=src python -m aeropilot.cli version
 ```
 
 ---
@@ -188,13 +188,13 @@ AeroPilot/
 uv sync                    # or: pip install -e .
 
 # Train baseline agent
-aeropilot train --config configs/train_ppo.yaml
+PYTHONPATH=src python -m aeropilot.cli train --config configs/train_ppo.yaml
 
 # Evaluate (100 episodes, fixed seeds)
-aeropilot eval --model experiments/.../model.zip --episodes 100
+PYTHONPATH=src python -m aeropilot.cli eval --model experiments/.../model.zip --episodes 100
 
 # Launch dashboard
-aeropilot dashboard        # opens Streamlit in browser
+PYTHONPATH=src python -m aeropilot.cli dashboard        # opens Streamlit in browser
 ```
 
 ---
