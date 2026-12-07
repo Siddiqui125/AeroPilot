@@ -8,8 +8,8 @@ This document provides authoritative context for AI coding assistants working on
 
 **AeroPilot** is an engineering-focused autonomous rocket landing simulator. It simulates descent and landing of reusable vertical-landing rockets and spacecraft landers on Earth, Moon, and Mars using a custom 2D physics environment and reinforcement learning (PPO via Stable-Baselines3).
 
-**Current Phase:** Phase 4 — UI/UX Design (in progress)  
-**Previous Phases:** Phase 1 (Discovery) ✅, Phase 2 (Requirements) ✅, Phase 3 (Architecture & Implementation) ✅
+**Current Phase:** Phase 5 — Dashboard Component Implementation (in progress)  
+**Previous Phases:** Phase 1 (Discovery) ✅, Phase 2 (Requirements) ✅, Phase 3 (Architecture & Implementation) ✅, Phase 4 (UI/UX Design) ✅
 
 ---
 
@@ -21,6 +21,7 @@ This document provides authoritative context for AI coding assistants working on
 | `docs/proposal/PROJECT_PROPOSAL.md` | Phase 1: Vision, goals, constraints, risks |
 | `docs/requirements/REQUIREMENTS_DRAFT.md` | **Phase 2: Complete approved requirements** — all FRs, NFRs, UC, acceptance criteria |
 | `docs/architecture/ARCHITECTURE.md` | **Phase 3: Technical architecture** — module breakdown, data flows, interfaces |
+| `docs/design/README.md` | **Phase 4: Design index** — wireframes, telemetry, simulation, results, style guide, components |
 | `docs/project/PROJECT_STATUS.md` | Current phase, progress, blockers, next actions |
 | `docs/project/DECISIONS.md` | Decision log with rationale |
 | `docs/project/ROADMAP.md` | Phases and milestone tracking |
@@ -80,11 +81,11 @@ src/aeropilot/
 │   ├── runner.py        # EvaluationRunner, fixed seed sets
 │   ├── statistics.py    # Aggregates, bootstrap CI, significance
 │   └── storage.py       # Experiment persistence (file-based)
-├── dashboard/           # Streamlit app ✅
+├── dashboard/           # Streamlit app ✅ (monolithic app.py)
 │   ├── __init__.py
 │   ├── app.py           # Main Streamlit entry
-│   ├── components/      # Telemetry, simulation view, controls (stub)
-│   └── state.py         # Session state management (stub)
+│   ├── components/      # Phase 5: extract components here
+│   └── state.py         # Session state management (in app.py)
 └── cli.py               # Typer CLI: train, eval, dashboard ✅
 ```
 
@@ -388,7 +389,8 @@ PYTHONPATH=src python -m aeropilot.cli info
 2. Read `README.md`
 3. Read `docs/requirements/REQUIREMENTS_DRAFT.md` (focus on §4.1–§4.4)
 4. Read `docs/architecture/ARCHITECTURE.md` for module interfaces
-5. Check `docs/project/PROJECT_STATUS.md` for current phase and blockers
+5. Read `docs/design/README.md` for UI/UX design specs
+6. Check `docs/project/PROJECT_STATUS.md` for current phase and blockers
 6. Run `PYTHONPATH=src pytest` to verify test suite passes
 7. Ask the project owner for the specific task and its requirement IDs
 
