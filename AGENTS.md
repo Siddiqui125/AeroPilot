@@ -8,8 +8,8 @@ This document provides authoritative context for AI coding assistants working on
 
 **AeroPilot** is an engineering-focused autonomous rocket landing simulator. It simulates descent and landing of reusable vertical-landing rockets and spacecraft landers on Earth, Moon, and Mars using a custom 2D physics environment and reinforcement learning (PPO via Stable-Baselines3).
 
-**Current Phase:** Phase 5 — Dashboard Component Implementation (in progress)  
-**Previous Phases:** Phase 1 (Discovery) ✅, Phase 2 (Requirements) ✅, Phase 3 (Architecture & Implementation) ✅, Phase 4 (UI/UX Design) ✅
+**Current Phase:** Phase 6 — Testing & Validation (next)  
+**Completed Phases:** Phase 1 (Discovery), Phase 2 (Requirements), Phase 3 (Architecture & core implementation), Phase 4 (UI/UX Design), Phase 5 (Dashboard implementation).
 
 ---
 
@@ -81,7 +81,7 @@ src/aeropilot/
 │   ├── runner.py        # EvaluationRunner, fixed seed sets
 │   ├── statistics.py    # Aggregates, bootstrap CI, significance
 │   └── storage.py       # Experiment persistence (file-based)
-├── dashboard/           # Streamlit app ✅ (monolithic app.py)
+├── dashboard/           # Streamlit dashboard with modular components ✅
 │   ├── __init__.py
 │   ├── app.py           # Main Streamlit entry
 │   ├── components/      # Phase 5: extract components here
@@ -120,6 +120,7 @@ src/aeropilot/
 |------|----------------------|
 | Install dev env | `uv sync --all-extras` or `pip install -e ".[dev]"` |
 | Run tests | `PYTHONPATH=src pytest` or `uv run pytest` |
+| Dashboard tests | `PYTHONPATH=src pytest tests/test_dashboard.py -v` |
 | Type check | `mypy src/aeropilot` or `uv run mypy src/aeropilot` |
 | Lint/format | `ruff check src/` / `ruff format src/` |
 | Train agent | `PYTHONPATH=src python -m aeropilot.cli train --config configs/train_ppo.yaml` |
@@ -247,7 +248,7 @@ drag_coeff: 0.5
 | `PYTHONPATH=src pytest tests/test_env.py -v` | Environment (21 tests) |
 | `PYTHONPATH=src pytest tests/ -v` | All (41 tests) |
 
-**Current status**: 41/41 tests passing
+**Last recorded core-suite status**: 41/41 tests passing before dashboard stabilization. Re-run the complete suite after every dashboard change; do not assume this historical result verifies current code.
 
 ---
 
