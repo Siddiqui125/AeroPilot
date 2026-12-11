@@ -114,7 +114,7 @@ def render_evaluation_results() -> None:
         if unit == "%":
             mean, std = mean * 100, std * 100
         table.append({"Metric": label, "Mean": mean, "Std. deviation": std, "Unit": unit})
-    st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+    st.dataframe(pd.DataFrame(table), hide_index=True, use_container_width=True)
 
     st.subheader("Episode reward distribution")
     rewards = [
@@ -141,7 +141,7 @@ def render_evaluation_results() -> None:
         data=export_data,
         file_name=f"{selected.get('dir', 'evaluation')}.json",
         mime="application/json",
-        width="content",
+        use_container_width=False,
     )
     if episodes:
         st.download_button(
