@@ -4,8 +4,8 @@
 
 AeroPilot simulates autonomous descent and safe landing of reusable vertical-landing rockets and spacecraft landers across configurable planetary bodies (Earth, Moon, Mars). The project demonstrates the complete engineering process: requirements → architecture → implementation → testing → documentation.
 
-> **Project status:** Phase 3 complete — Architecture & Implementation done  
-> **Implementation status:** Phase 4 (UI/UX Design) in progress  
+> **Project status:** Phase 5 complete — Dashboard implementation stabilized  
+> **Next milestone:** Phase 6 — Testing & Validation  
 > **Repository:** [Siddiqui125/AeroPilot](https://github.com/Siddiqui125/AeroPilot)
 
 ---
@@ -118,9 +118,10 @@ PYTHONPATH=src python -m aeropilot.cli version
 | 1. Discovery | Problem, vision, goals, boundaries | Project proposal | ✅ **Approved** |
 | 2. Requirements | Users, use cases, FR/NFR, acceptance criteria | Requirements specification | ✅ **Approved** |
 | 3. Architecture | Environment, state/action model, reward, components, data flow | Technical design + Implementation | ✅ **Complete** |
-| 4. UI/UX Design | Simulation view, controls, telemetry, results experience | Interface design | 🔄 **In progress** |
-| 5. Testing & Validation | Unit, integration, reproducibility, agent-performance tests | Test & evaluation report | ⏳ Pending |
-| 6. Documentation & Release | Setup guide, architecture, experiment results, demo | Portfolio-ready release | ⏳ Pending |
+| 4. UI/UX Design | Simulation, controls, telemetry, results experience | Interface design | ✅ **Complete** |
+| 5. Dashboard Implementation | Integrate simulation, telemetry, evaluation and dashboard controls | Working Streamlit dashboard | ✅ **Complete** |
+| 6. Testing & Validation | Unit, integration, reproducibility and performance tests | Test & evaluation report | ⏳ **Next** |
+| 7. Documentation & Release | Setup guide, architecture, measured results and demo | Portfolio-ready release | ⏳ Pending |
 
 ---
 
@@ -199,7 +200,7 @@ PYTHONPATH=src python -m aeropilot.cli dashboard        # opens Streamlit in bro
 
 ---
 
-## Success Metrics (To Be Baselined After Phase 5)
+## Success Metrics (To Be Baselined During Phase 6)
 
 | Metric | Target (Hypothesis) |
 |--------|---------------------|

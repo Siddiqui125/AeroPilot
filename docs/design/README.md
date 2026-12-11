@@ -35,30 +35,30 @@ This directory contains all design specifications for the AeroPilot dashboard an
 
 ---
 
-## Implementation Status
+## Implementation Status (updated 2026-12-11)
 
 | Component | Status | Location |
 |-----------|--------|----------|
-| `simulation_view.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| `telemetry.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| `results.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
+| `simulation_view.py` | ✅ Phase 5 | `src/aeropilot/dashboard/components/` |
+| `telemetry.py` | ✅ Phase 5 | `src/aeropilot/dashboard/components/` |
+| `results.py` | ✅ Phase 5 | `src/aeropilot/dashboard/components/` |
 | `controls.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
 | `env_params.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
-| `results.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
+| `results.py` | ✅ Phase 5 | `src/aeropilot/dashboard/components/` |
 | `state.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
-| `utils.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| CSS/Theme | ⏳ Phase 5 | `.streamlit/config.toml` + custom CSS |
+| `utils.py` | ✅ Phase 5 | `src/aeropilot/dashboard/components/` |
+| CSS/Theme | ✅ Phase 5 | `.streamlit/config.toml` + custom CSS |
 
 ---
 
-## Next Steps (Phase 5)
+## Next Steps (Phase 6: Testing & Validation)
 
-1. Extract components from monolithic `app.py` into `components/`
-2. Implement `utils.py` with color coding, formatting, transforms
-3. Build `simulation_view.py` with matplotlib/pygame backend
-4. Build `telemetry.py` with color-coded grid and landing gear
-5. Build `results.py` with Plotly charts and export
-6. Refactor `app.py` to compose components
+1. Add Streamlit AppTest coverage for the integrated dashboard entry point
+2. Validate dashboard controls and simulation configuration for Earth, Moon, Mars and both vehicles
+3. Validate telemetry values against environment state
+4. Test evaluation result loading and JSON/CSV exports using saved experiment fixtures
+5. Measure dashboard responsiveness and rendering performance
+6. Record test outcomes and known limitations in docs/testing/
 6. Add custom CSS injection for Style Guide compliance
 7. Add pytest tests for components
 8. Verify 60 FPS rendering performance

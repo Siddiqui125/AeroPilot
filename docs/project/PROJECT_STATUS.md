@@ -1,112 +1,75 @@
 # Project Status
 
-**Last Updated:** 2025-01-15  
-**Current Phase:** Phase 4 — UI/UX Design ✅ Complete  
-**Overall Progress:** Phase 1 ✅, Phase 2 ✅, Phase 3 ✅, Phase 4 ✅
+**Last Updated:** 2026-12-11  
+**Current Phase:** Phase 5 — Dashboard Implementation ✅ Complete  
+**Next Phase:** Phase 6 — Testing & Validation  
+**Overall Progress:** Phases 1–5 complete; Phase 6 pending.
 
 ---
 
 ## Phase Status
 
-| Phase | Name | Status | Completion | Notes |
-|-------|------|--------|------------|-------|
-| 1 | Discovery | ✅ Approved | 100% | Project proposal approved |
-| 2 | Requirements | ✅ Approved | 100% | Full FR/NFR/UC with acceptance criteria |
-| 3 | Architecture | ✅ Complete | 100% | Architecture doc + implementation foundation |
-| 4 | UI/UX Design | ✅ Complete | 100% | 7 design documents created |
-| 5 | Implementation | ⏳ Pending | 0% | |
-| 6 | Testing & Validation | ⏳ Pending | 0% | |
-| 7 | Documentation & Release | ⏳ Pending | 0% | |
+| Phase | Name | Status | Notes |
+|---|---|---|---|
+| 1 | Discovery | ✅ Approved | Project proposal approved |
+| 2 | Requirements | ✅ Approved | Functional and non-functional requirements approved |
+| 3 | Architecture & core implementation | ✅ Complete | Config, physics, Gymnasium environment, PPO and evaluation foundation |
+| 4 | UI/UX design | ✅ Complete | Dashboard wireframes, telemetry, results, style guide and component specifications |
+| 5 | Dashboard implementation | ✅ Complete | Dashboard entry point, simulation flow, telemetry and evaluation results integrated |
+| 6 | Testing & validation | ⏳ Next | Full test run, dashboard runtime checks, performance and reproducibility validation |
+| 7 | Documentation & release | ⏳ Pending | Final user guide, measured results, demo and release preparation |
 
 ---
 
-## Completed This Session (Phase 4)
+## Phase 5 Deliverables
 
-- [x] Dashboard wireframes for Simulation, Evaluation, Info tabs + sidebar
-- [x] Telemetry layout: 4×3 grid, landing gear, outcome banner, color coding
-- [x] Simulation view: 60 FPS rendering, lander/legs/thrust/HUD, zoom/camera
-- [x] Results visualization: summary cards, outcome breakdown, histograms, export
-- [x] Style guide: WCAG 2.1 AA palette, typography, spacing, components, accessibility
-- [x] Component specs: architecture, interfaces, data flow, testing for Phase 5
-- [x] Design index with requirements traceability matrix
-- [x] All 7 design documents pushed to GitHub
-
----
-
-## Overall Completed (Phases 1-4)
-
-**Phase 1 - Discovery:** ✅
-- Project proposal with vision, goals, constraints, risks
-
-**Phase 2 - Requirements:** ✅
-- Complete FR/NFR/UC with acceptance criteria
-- Planetary profiles (Earth, Moon, Mars)
-- Vehicle configs (rocket_vtv, lander)
-- Landing criteria with 7 outcomes
-- 21D observation, 2D/3D action spaces
-- Physics-informed reward function
-
-**Phase 3 - Architecture & Implementation:** ✅
-- Config system (Pydantic v2 + YAML) with validation
-- Physics engine (2D, RK4, 6 force models)
-- Gymnasium environment (AeroPilotEnv) with 21D obs, 2D/3D actions
-- Reward function (physics-informed dense + terminal)
-- Training pipeline (SubprocVecEnv, PPO, callbacks, TensorBoard)
-- Evaluation pipeline (fixed seeds, Wilson CI, bootstrap CI)
-- CLI (train/eval/dashboard/info/version)
-- Dashboard foundation (Streamlit with simulation, telemetry, results)
-- Unit tests: 41/41 passing (20 config + 21 env)
-
-**Phase 4 - UI/UX Design:** ✅
-- 7 design documents in `docs/design/`
-- Requirements traceability matrix complete
-
----
-
-## Ready for Phase 5
-
-**Next Phase:** Implementation of dashboard components
-
-| Component | Status | Location |
-|-----------|--------|----------|
-| `simulation_view.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| `telemetry.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| `results.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| `controls.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
-| `env_params.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
-| `state.py` | ✅ In `app.py` | `src/aeropilot/dashboard/app.py` |
-| `utils.py` | ⏳ Phase 5 | `src/aeropilot/dashboard/components/` |
-| CSS/Theme | ⏳ Phase 5 | `.streamlit/config.toml` + custom CSS |
+- [x] Streamlit page configuration runs before other Streamlit commands.
+- [x] Dashboard entry point composes Simulation, Evaluation Results and About views.
+- [x] Sidebar supports Earth, Moon, Mars, both vehicle configurations, seed and step limit.
+- [x] Simulation can run a loaded PPO model or a clearly labelled random-policy baseline.
+- [x] Environment resources are closed after each episode.
+- [x] Simulation frame, outcome, reward and telemetry are presented together.
+- [x] Evaluation browser reads the full evaluation.json payload.
+- [x] Evaluation summaries, outcome rates, landing-state metrics, reward distribution and episode exports are displayed from saved data.
+- [x] Telemetry distinguishes horizontal velocity from total speed.
+- [x] Landing-gear columns are created once and compression is bounded for display.
+- [x] Dashboard data-loading tests added.
+- [x] GitHub Actions workflow added for dashboard linting and the Python test suite.
 
 ---
 
 ## Verification Status
 
-- ✅ All 41 tests passing (20 config + 21 env)
-- ✅ Git status clean, pushed to origin/main
-- ✅ Integration test passes (random policy → HARD_LANDING)
-- ✅ CLI commands work (info, train, eval, dashboard)
-- ✅ All design docs pushed to GitHub
-- ✅ AGENTS.md updated for Phase 4
-- ✅ README.md updated with demo commands
-- ✅ AGENTS.md updated for Phase 4
+**Not yet verified in a live project environment.** The repository changes are committed to the Phase 5 stabilization branch, but this review session did not execute the Python test suite or launch Streamlit.
+
+Required checks before merging:
+
+1. `uv sync --all-extras`
+2. `uv run ruff check src/aeropilot/dashboard tests/test_dashboard.py`
+3. `uv run pytest`
+4. `PYTHONPATH=src python -m aeropilot.cli dashboard`
+5. Run one random-baseline episode and one episode using a trained PPO model.
+6. Open an existing experiment and verify JSON and CSV exports.
+7. Confirm GitHub Actions passes.
+
+The random policy is a smoke-test baseline, not evidence of a capable landing controller.
 
 ---
 
-## Next Actions (Phase 5 Priority Order)
+## Phase 6 Priorities
 
-1. **Extract components** from monolithic `app.py` into `components/`
-2. **Implement `utils.py`** — color coding, formatting, transforms
-3. **Build `simulation_view.py`** — 60 FPS matplotlib/pygame rendering
-4. **Build `telemetry.py`** — color-coded grid, landing gear, outcome banner
-5. **Build `results.py`** — Plotly charts, summary cards, export
-6. **Refactor `app.py`** to compose components
-7. **Add custom CSS injection** for Style Guide compliance
-8. **Add pytest tests** for components
-9. **Verify 60 FPS** rendering performance
+1. Run the full unit and integration suite.
+2. Add Streamlit AppTest coverage for the dashboard entry point and key controls.
+3. Verify both vehicle action spaces and all three planetary configurations.
+4. Test evaluation data from real saved experiment directories.
+5. Measure rendering and simulation responsiveness; do not claim 60 FPS until measured.
+6. Fix all failures and record results in docs/testing/.
 
 ---
 
-## Blockers
+## Known Limitations
 
-None currently.
+- The simulator uses simplified engineering physics and is not flight-certified.
+- A random policy is provided only as a baseline; meaningful autonomous landing requires a trained model.
+- Experiments without evaluation.json can show only limited summary metadata.
+- Dashboard performance targets remain to be measured.

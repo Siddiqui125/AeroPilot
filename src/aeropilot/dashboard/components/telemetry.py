@@ -45,7 +45,7 @@ def render_telemetry_grid(
     horizontal_pos = pos_x
     vertical_vel = vel_z
     horizontal_vel = vel_x
-    horiz_speed = np.sqrt(vel_x**2 + vel_z**2)
+    total_speed = float(np.hypot(vel_x, vel_z))
     pitch_deg = np.rad2deg(angle)
     pitch_rate_deg = np.rad2deg(ang_vel)
     propellant_pct = prop_frac * 100
@@ -62,7 +62,7 @@ def render_telemetry_grid(
         ("HORIZONTAL POS", horizontal_pos, "m", "horizontal_pos"),
         ("VERTICAL VEL", vertical_vel, "m/s", "vertical_speed"),
         ("HORIZONTAL VEL", horizontal_vel, "m/s", "horizontal_speed"),
-        ("HORIZ SPEED", horiz_speed, "m/s", "horizontal_speed"),
+        ("TOTAL SPEED", total_speed, "m/s", "horizontal_speed"),
         ("PITCH ANGLE", pitch_deg, "°", "pitch_angle"),
         ("PITCH RATE", pitch_rate_deg, "°/s", "pitch_rate"),
         ("FUEL", propellant_pct, "%", "fuel"),
@@ -132,45 +132,44 @@ def render_landing_gear(
     telemetry: Dict[str, Any],
     vehicle_config: VehicleConfig,
 ) -> None:
-    """Render dual leg status with progress bars and contact state."""
+    """Render landing-leg contact and compression using two stable columns."""
     if not telemetry:
         return
 
-    max_leg_stroke = vehicle_config.legs.stroke_m
-    leg_stroke_l = telemetry.get("leg_stroke_left", 0)
-    leg_stroke_r = telemetry.get("leg_stroke_right", 0)
-    leg_contact_l = telemetry.get("leg_contact_left", False)
-    leg_contact_r = telemetry.get("leg_contact_right", False)
+    max_stroke = vehicle_config.legs.stroke_m
+    if max_stroke <= 0:
+        st.warning("Landing gear stroke is not configured.")
+        return
 
     st.markdown("### 🛬 Landing Gear")
+    columns = st.columns(2)
+    leg_data = (
+        ("Left", telemetry.get("leg_stroke_left", 0.0), telemetry.get("leg_contact_left", False)),
+        ("Right", telemetry.get("leg_stroke_right", 0.0), telemetry.get("leg_contact_right", False)),
+    )
 
-    col1, col2 = st.columns(2)
+    for column, (side, stroke, contact) in zip(columns, leg_data):
+        stroke = max(0.0, float(stroke))
+        percentage = min(stroke / max_stroke, 1.0)
+        with column:
+            st.markdown(f"**{side} leg**")
+            st.progress(
+                percentage,
+                text=f"Stroke: {stroke:.2f} m / {max_stroke:.2f} m",
+            )
+            st.caption("Contact detected" if contact else "No contact")
 
-    for col, side, stroke, contact in [
-        (st.columns(2)[0], "Left", telemetry.get("leg_stroke_left", 0), telemetry.get("leg_contact_left", False)),
-        (st.columns(2)[1], "Right", telemetry.get("leg_stroke_right", 0), telemetry.get("leg_contact_right", False)),
-    ]:
-        with col:
-            max_stroke = vehicle_config.legs.stroke_m
-            pct = (stroke / max_leg_stroke * 100) if max_leg_stroke > 0 else 0
-            color = "red" if pct > 80 else ("green" if contact else "blue")
-
-            st.markdown(f"**{side} Leg**")
-            st.progress(min(pct / 100, 1.0), text=f"Stroke: {stroke:.2f}m / {max_leg_stroke:.2f}m ({pct:.0f}%)")
-
-            contact_icon = "✅" if contact else "⭕"
-            contact_color = "green" if contact else "gray"
-            st.markdown(f":{contact_color}[{contact_icon} {'CONTACT' if contact else 'NO CONTACT'}]")
-
-    # Overall status
-    max_pct = max(
-        telemetry.get("leg_stroke_left", 0) / vehicle_config.legs.stroke_m * 100,
-        telemetry.get("leg_stroke_right", 0) / vehicle_config.legs.stroke_m * 100
-    ) if vehicle_config.legs.stroke_m > 0 else 0
-
-    all_contact = telemetry.get("leg_contact_left", False) and telemetry.get("leg_contact_right", False)
-    status_color = "red" if max_pct > 80 else ("green" if all_contact else "blue")
-    st.markdown(f"**Max Stroke: {max_pct:.0f}%**  |  **All Legs: {'✅ CONTACT' if all_contact else '⭕ NO CONTACT'}**")
+    max_percentage = max(
+        float(telemetry.get("leg_stroke_left", 0.0)),
+        float(telemetry.get("leg_stroke_right", 0.0)),
+    ) / max_stroke
+    both_contact = bool(telemetry.get("leg_contact_left", False)) and bool(
+        telemetry.get("leg_contact_right", False)
+    )
+    st.caption(
+        f"Maximum compression: {max_percentage:.0%} · "
+        f"Both legs in contact: {'Yes' if both_contact else 'No'}"
+    )
 
 
 def render_outcome_banner(
