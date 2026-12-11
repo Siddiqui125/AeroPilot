@@ -16,7 +16,7 @@ st.set_page_config(
 
 from stable_baselines3 import PPO
 
-from aeropilot.config import load_landing_criteria, load_planet, load_vehicle
+from aeropilot.config import load_landing_criteria, load_vehicle
 from aeropilot.env import AeroPilotEnv
 from aeropilot.dashboard.components.results import render_evaluation_results
 from aeropilot.dashboard.components.simulation_view import render_simulation_view_streamlit
