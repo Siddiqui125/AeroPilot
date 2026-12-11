@@ -45,7 +45,6 @@ def render_telemetry_grid(
     horizontal_pos = pos_x
     vertical_vel = vel_z
     horizontal_vel = vel_x
-    horizontal_speed = abs(vel_x)
     total_speed = float(np.hypot(vel_x, vel_z))
     pitch_deg = np.rad2deg(angle)
     pitch_rate_deg = np.rad2deg(ang_vel)
