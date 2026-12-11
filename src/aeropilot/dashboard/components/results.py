@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 from aeropilot.eval.storage import list_experiments
@@ -124,10 +123,9 @@ def render_evaluation_results() -> None:
         if isinstance(item, dict) and item.get("episode_reward") is not None
     ]
     if rewards:
-        reward_frame = pd.DataFrame({"Episode reward": rewards})
-        figure = px.histogram(reward_frame, x="Episode reward", nbins=30)
-        figure.update_layout(height=320, margin=dict(l=20, r=20, t=30, b=20))
-        st.plotly_chart(figure, width="stretch")
+        reward_counts = pd.Series(rewards, name="Episodes").value_counts().sort_index()
+        reward_frame = reward_counts.rename_axis("Episode reward").to_frame()
+        st.bar_chart(reward_frame, height=320)
     else:
         st.info("Per-episode reward data is not available for this experiment.")
 
