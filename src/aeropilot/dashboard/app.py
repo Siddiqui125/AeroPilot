@@ -7,13 +7,6 @@ from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(
-    page_title="AeroPilot | Rocket Landing Simulator",
-    page_icon="🚀",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
 from stable_baselines3 import PPO
 
 from aeropilot.config import load_landing_criteria, load_vehicle
@@ -109,6 +102,12 @@ def run_episode(settings: dict) -> dict:
 
 def main() -> None:
     """Compose the dashboard from focused components."""
+    st.set_page_config(
+        page_title="AeroPilot | Rocket Landing Simulator",
+        page_icon="🚀",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
     settings = render_sidebar()
     simulation_tab, evaluation_tab, info_tab = st.tabs(
         ["Simulation", "Evaluation results", "About AeroPilot"]
