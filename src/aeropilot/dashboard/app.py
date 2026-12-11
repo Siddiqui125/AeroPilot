@@ -6,7 +6,6 @@ Launch with: PYTHONPATH=src streamlit run src/aeropilot/dashboard/app.py
 from pathlib import Path
 
 import streamlit as st
-
 from stable_baselines3 import PPO
 
 from aeropilot.config import load_landing_criteria, load_vehicle
