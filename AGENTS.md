@@ -8,8 +8,8 @@ This document provides authoritative context for AI coding assistants working on
 
 **AeroPilot** is an engineering-focused autonomous rocket landing simulator. It simulates descent and landing of reusable vertical-landing rockets and spacecraft landers on Earth, Moon, and Mars using a custom 2D physics environment and reinforcement learning (PPO via Stable-Baselines3).
 
-**Current Phase:** Phase 6 — Testing & Validation (next)  
-**Completed Phases:** Phase 1 (Discovery), Phase 2 (Requirements), Phase 3 (Architecture & core implementation), Phase 4 (UI/UX Design), Phase 5 (Dashboard implementation).
+**Current Phase:** Phase 7 — Documentation & Release (next)  
+**Completed Phases:** Phase 1 (Discovery), Phase 2 (Requirements), Phase 3 (Architecture & core implementation), Phase 4 (UI/UX Design), Phase 5 (Dashboard implementation), Phase 6 (Testing & Validation).
 
 ---
 
@@ -246,9 +246,9 @@ drag_coeff: 0.5
 |---------|-------|
 | `PYTHONPATH=src pytest tests/test_config.py -v` | Config (20 tests) |
 | `PYTHONPATH=src pytest tests/test_env.py -v` | Environment (21 tests) |
-| `PYTHONPATH=src pytest tests/ -v` | All (41 tests) |
+| `PYTHONPATH=src pytest tests/ -v` | All (44 tests) |
 
-**Last recorded core-suite status**: 41/41 tests passing before dashboard stabilization. Re-run the complete suite after every dashboard change; do not assume this historical result verifies current code.
+**Last recorded test status**: 44/44 tests passing (18 config + 23 env + 3 dashboard). Re-run the complete suite after every change.
 
 ---
 

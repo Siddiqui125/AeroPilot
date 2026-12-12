@@ -16,6 +16,8 @@ dependencies = [
     "streamlit>=1.32",
     "pandas>=2.1",
     "matplotlib>=3.7",
+    "typer>=0.12",
+    "rich>=13.0",
 ]
 
 [project.optional-dependencies]
